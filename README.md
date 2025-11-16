@@ -1,92 +1,89 @@
-# Skin Disease Prediction
+# Skin Disease Detection System
 
-This repository contains a deep learning project that uses a Convolutional Neural Network (CNN) to detect various skin diseases from images. The goal of this project is to assist healthcare professionals by providing a model that can classify skin diseases, enhancing accessibility to diagnostics through machine learning.
+A modern AI-powered web application for detecting and analyzing skin diseases using deep learning. This system can identify 5 common skin conditions: Acne, Melanoma, Peeling skin, Ring worm, and Vitiligo.
 
-## Table of Contents
+## Features
 
-   Overview
-   
-   Dataset
-   
-   Model Architecture
-   
-   Technologies Used
-   
-   Results
-   
-   Installation
-   
-   Usage
-   
-  
-## Overview
+- 🧠 **AI-Powered Detection**: Uses a trained CNN model for accurate skin disease classification
+- 🎯 **Multi-Class Prediction**: Detects 5 different skin conditions with confidence scores
+- 💬 **AI Chatbot**: Integrated Google Gemini AI for answering skin health questions
+- 📊 **Detailed Information**: Provides prevention tips, treatment options, and home remedies for each condition
+- 🏥 **Dermatologist Finder**: Helps users locate nearby dermatologists
+- 📱 **Responsive Design**: Modern, professional UI that works on all devices
 
-Skin disease detection is crucial for early diagnosis and treatment. This project implements a CNN model to classify images into five skin disease categories with an accuracy of approximately 70%. The model is deployed via a user-friendly web application built with Flask, enabling users to upload images and receive real-time predictions.
+## Tech Stack
 
-## Dataset
-
-Source: The dataset used in this project contains images of skin diseases across five categories.
-
-Size: 500 images.
-
-Preprocessing: Images were resized and normalized. Data augmentation techniques were applied to improve model robustness.
-## Model Architecture
-
-The model uses a Convolutional Neural Network (CNN) implemented with TensorFlow and Keras, optimized for image classification tasks. The architecture includes:
-
-Multiple convolutional layers with ReLU activations and max pooling.
-
-Dense layers for classification, with a final softmax layer for outputting probabilities across the five categories.
-
-Data augmentation for reducing overfitting.
-
-### Key Layers:
-Convolutional Layers: For feature extraction from images.
-
-Pooling Layers: To reduce the spatial dimensions of the feature maps.
-
-Dense Layers: Fully connected layers for decision-making.
-## Technologies Used
-
-Python: For programming.
-
-TensorFlow & Keras: For building and training the CNN model.
-
-Flask: For deploying the model as a web application.
-
-Pandas & NumPy: For data processing.
-
-Matplotlib & Seaborn: For visualization and analysis.
-## Results
-
-Accuracy: Achieved a 70% classification accuracy across five skin disease types.
-
-Evaluation: Model performance was assessed using metrics such as accuracy and a confusion matrix.
-
-Challenges: The limited size of the dataset posed challenges for generalization, addressed by data augmentation.
+- **Backend**: Flask (Python)
+- **AI/ML**: TensorFlow, Keras
+- **Frontend**: HTML, CSS, Bootstrap, JavaScript
+- **AI Chat**: Google Gemini API
+- **Deployment**: Heroku, Vercel (serverless)
 
 ## Installation
 
-To run this project locally, follow these steps:
+1. Clone the repository:
+```bash
+git clone https://github.com/yash636768/finalfinal.git
+cd finalfinal
+```
 
-### 1. Clone the repository:
-            git clone https://github.com/varshitha-g/Skin-Disease-Prediction.git
-            cd Skin-Disease-Prediction
-### 2. Create a virtual environment:
-            python -m venv env
-            source env/bin/activate  # On Windows, use `env\Scripts\activate`
-### 3. Install the dependencies:
-            pip install -r requirements.txt
-## Usage
+2. Create a virtual environment:
+```bash
+python -m venv venv
+source venv/bin/activate  # On Windows: venv\Scripts\activate
+```
 
-### 1. Training the Model: Run train.py to train the model using the dataset.
-                     python train.py
-### 2. Running the Flask App: To start the web application and make predictions through the UI, run:
-                     python app.py
-Open your browser and navigate to http://127.0.0.1:5000 to access the application.
-### 3. Uploading Images: 
+3. Install dependencies:
+```bash
+pip install -r requirements.txt
+```
 
-Use the interface to upload images of skin lesions, and the model will return a classification along with a confidence score.
+4. Set up environment variables:
+Create a `.env` file in the root directory:
+```
+GEMINI_API_KEY=your_gemini_api_key_here
+```
 
+5. Run the application:
+```bash
+python app.py
+```
 
+The app will be available at `http://localhost:5000`
+
+## Model Information
+
+The system uses a pre-trained CNN model (`skindisease.h5`) that can classify:
+- Acne
+- Melanoma
+- Peeling skin
+- Ring worm
+- Vitiligo
+
+## API Endpoints
+
+- `GET /` - Main application page
+- `POST /predict` - Upload image for disease prediction
+- `GET /find-dermatologist` - Dermatologist finder page
+- `POST /chat` - AI chatbot endpoint
+
+## Deployment
+
+### Heroku
+The app includes a `Procfile` for Heroku deployment. Make sure to set environment variables in Heroku dashboard.
+
+### Vercel
+The `vercel.json` configuration is included for serverless deployment on Vercel.
+
+## Important Notes
+
+⚠️ **Medical Disclaimer**: This application is for informational purposes only and should not replace professional medical advice. Always consult with a qualified healthcare provider for diagnosis and treatment.
+
+## License
+
+This project is open source and available for educational purposes.
+
+## Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
 
